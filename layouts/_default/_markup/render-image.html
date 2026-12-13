@@ -1,9 +1,9 @@
 {{- $src := .Destination -}}
 {{- $alt := .Text -}}
-{{- $isGif := strings.HasSuffix (lower $src) ".gif" -}}
+{{- $isRaw := or (strings.HasSuffix (lower $src) ".gif") (strings.HasSuffix (lower $src) ".svg") -}}
 {{- $img := .Page.Resources.GetMatch $src -}}
 
-{{- if and $img (not $isGif) -}}
+{{- if and $img (not $isRaw) -}}
   {{- $sizes := slice 400 800 1200 1600 -}}
   {{- $variants := slice -}}
   {{- $full := $img -}}
@@ -36,7 +36,7 @@
     {{- end }}
   />
 {{- else if $img -}}
-  {{/* GIF — no processing, just lazy load */}}
+  {{/* GIF and SVG — no processing, just lazy load */}}
   <img src="{{ $img.RelPermalink }}" alt="{{ $alt }}" loading="lazy" />
 {{- else -}}
   {{/* Fallback for images not in page bundle (e.g. /image/...) */}}

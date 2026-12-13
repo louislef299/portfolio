@@ -1,0 +1,13 @@
+flowchart TB
+    C["Mail client"]
+    S["Submission server<br/>(MTA)"]
+    DNS[("DNS")]
+    G["gmail.com<br/>(Google)"]
+    O["outlook.com<br/>(Microsoft)"]
+    L["louislefebvre.net<br/>(Cloudflare)"]
+
+    C -- "1 session, 3 RCPT TO" --> S
+    S <-. "MX lookup per domain" .-> DNS
+    S -- "SMTP" --> G
+    S -- "SMTP" --> O
+    S -- "SMTP" --> L
