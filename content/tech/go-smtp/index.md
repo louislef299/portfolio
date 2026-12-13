@@ -7,6 +7,8 @@ tags:
   - sysadmin
 ---
 
+<!-- markdownlint-disable MD013 -->
+
 <style>#smtp-arch { width: 55%; }</style>
 
 Recently, I've been asked to start ingesting email into a software system I own
@@ -153,17 +155,10 @@ The envelope is gone, and the only record of the trip is the stack of
 up, which is a good thing to keep in mind when deciding what the ingestion layer
 can trust.
 
-[emersion/go-smtp]: https://github.com/emersion/go-smtp
 [Microsoft Graph APIs]:
   https://learn.microsoft.com/en-us/graph/outlook-get-mime-message
-[mime]: https://pkg.go.dev/mime
-[mime/multipart]: https://pkg.go.dev/mime/multipart
 [MIME format]: https://en.wikipedia.org/wiki/MIME
 [MX lookups]: https://www.cloudflare.com/learning/dns/dns-records/dns-mx-record/
-[net/mail]: https://pkg.go.dev/net/mail
-[net/smtp]: https://pkg.go.dev/net/smtp
-[RFC 5322]: https://www.rfc-editor.org/rfc/rfc5322.html
-[RFC 7505]: https://www.rfc-editor.org/rfc/rfc7505.html
 [SMTP]: https://www.rfc-editor.org/rfc/rfc5321.html
 [SMTP commands]: https://www.rfc-editor.org/rfc/rfc5321.html#section-4.1
 
