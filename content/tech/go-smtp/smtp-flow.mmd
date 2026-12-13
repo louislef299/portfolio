@@ -1,0 +1,14 @@
+flowchart TB
+    O["Originator<br/>(client / submission server)"]
+    R["Relay<br/>(0..n hops)"]
+    G["Gateway"]
+    X["Non-SMTP system"]
+    D["Delivery<br/>(final SMTP server)"]
+    M[("Mailbox")]
+
+    O -- "SMTP: MAIL FROM, RCPT TO, DATA" --> R
+    R -- "SMTP + Received header" --> R
+    R -- "SMTP" --> D
+    R -. "alternate path" .-> G
+    G -- "other protocol" --> X
+    D -- "store" --> M
