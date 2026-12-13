@@ -4,7 +4,7 @@
 {{- $id := .Get "id" | default "" -}}
 {{- $style := .Get "style" | default "" -}}
 {{- $priority := .Get "priority" | default "" -}}
-{{- $isGif := strings.HasSuffix (lower $src) ".gif" -}}
+{{- $isRaw := or (strings.HasSuffix (lower $src) ".gif") (strings.HasSuffix (lower $src) ".svg") -}}
 
 {{- /* Emit the float helper CSS once per page, only when an image uses it.
        Mobile-first: images stack full-width, then float on screens >=600px.
@@ -43,7 +43,7 @@
   {{- $img = resources.Get $src -}}
 {{- end -}}
 
-{{- if and $img (not $isGif) -}}
+{{- if and $img (not $isRaw) -}}
   {{- $sizes := slice 400 800 1200 1600 -}}
   {{- $variants := slice -}}
   {{- $full := $img -}}
@@ -101,7 +101,7 @@
     />
   {{- end -}}
 {{- else if $img -}}
-  {{/* GIF — no processing */}}
+  {{/* GIF and SVG — no processing */}}
   <img
     src="{{ $img.RelPermalink }}"
     alt="{{ $alt }}"

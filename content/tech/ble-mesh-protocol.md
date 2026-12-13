@@ -8,3 +8,4 @@ draft: true
 - https://karboosx.net/post/5j7jdDM3/how-to-create-your-own-decentralized-messenger-protocol
 - https://codeberg.org/andrewrk/p2pchat/src/branch/main/p2pchat.zig
 - https://github.com/permissionlesstech/bitchat/blob/main/WHITEPAPER.md
+- https://en.wikipedia.org/wiki/UUCP
